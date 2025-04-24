@@ -1,0 +1,44 @@
+# Man pages
+As of April 24, 2025, GitHub does not support rendering mdoc. bpmail man pages should be made available in a rendered format in the wiki. The following describes the process for creating a wiki page, using an imaginary "progname.1" mdoc document for illustration:
+
+1. Convert mdoc to HTML with [mandoc(1)](https://man.openbsd.org/mandoc.1):
+```
+mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
+```
+2. Copy the output from running `mandoc` into a wiki page titled "progname(1)". Remove OS names and redundant `<td>` elements at the head and foot. For example:
+```diff
+<table class="head">
+  <tr>
+    <td class="head-ltitle">PROGNAME(1)</td>
+-    <td class="head-vol">FreeBSD General Commands Manual</td>
++    <td class="head-vol">General Commands Manual</td>
+    <td class="head-rtitle">PROGNAME(1)</td>
+  </tr>
+</table>
+...
+<table class="foot">
+  <tr>
+    <td class="foot-date">April 24, 2025</td>
+-    <td class="foot-os"></td>
+  </tr>
+</table>
+```
+3. If there are `<cite>` elements, keep the content of the element but remove the `<cite>` tags. Add links for references to man pages that are available in this wiki.
+```diff
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+-<p class="Pp"><a class="Xr">bpmailsend(1)</a></p>
++<p class="Pp"><a class="Xr">[bpmailsend(1)](bpmailsend(1))</a></p>
+-<p class="Pp"><cite class="Rs"><span class="RsA">Lewis Carroll</span>,
++<p class="Pp"><span class="RsA">Lewis Carroll</span>,
+    <i class="RsB">Alice's Adventures in Wonderland</i>,
+    <i class="RsI">Macmillan and Co.</i>, <span class="RsC">London</span>,
+-    <span class="RsD">1865</span>.</cite></p>
++    <span class="RsD">1865</span>.</p>
+</section>
+```
+Additional points:
+* The `class` attributes are redundant and can be removed if desired.
+* The `<a>` tags around section headers are redundant because GitHub adds section links for headings. Do not remove these tags.
+* If GitHub supports rendering mdoc in the future, the man page wiki pages should be removed, and the wiki should direct users looking for man pages to the mdoc files themselves.

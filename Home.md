@@ -1,1 +1,5 @@
 Welcome to the bpmail wiki!
+
+bpmail is a work-in-progress application for gatewaying mail between SMTP environments in separate Internets. 
+
+This wiki is the main source of documentation for the project. Everyone is free to read and contribute to it. Keep the [[wiki guidelines|Wiki-Guidelines]] in mind while editing.

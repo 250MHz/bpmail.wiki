@@ -40,5 +40,5 @@ mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
 ```
 Additional points:
 * The `class` attributes are redundant and can be removed if desired.
-* The `<a>` tags around section headers are redundant because GitHub adds section links for headings. Do not remove these tags.
+* The `<a>` tags around section headers are redundant because GitHub adds section links for headings. Do not remove these tags because the rendering will change. This increases maintenance burden to keep all man page wiki pages consistent.
 * If GitHub supports rendering mdoc in the future, the man page wiki pages should be removed, and the wiki should direct users looking for man pages to the mdoc files themselves.

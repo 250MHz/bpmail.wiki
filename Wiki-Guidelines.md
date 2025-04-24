@@ -5,7 +5,8 @@ As of April 24, 2025, GitHub does not support rendering mdoc. bpmail man pages s
 ```
 mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
 ```
-2. Copy the output from running `mandoc` into a wiki page titled "progname(1)". Remove OS names and redundant `<td>` elements at the head and foot. For example:
+2. Copy the output from running `mandoc` into a wiki page titled "progname(1)". Select "Markdown" as the "Edit mode".
+3. Remove OS names and redundant `<td>` elements at the head and foot. For example:
 ```diff
 <table class="head">
   <tr>
@@ -23,7 +24,7 @@ mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
   </tr>
 </table>
 ```
-3. If there are `<cite>` elements, keep the content of the element but remove the `<cite>` tags. Add links for references to man pages that are available in this wiki.
+4. If there are `<cite>` elements, keep the content of the element but remove the `<cite>` tags. Add links for references to man pages that are available in this wiki.
 ```diff
 <section class="Sh">
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE

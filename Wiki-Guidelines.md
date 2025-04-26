@@ -39,6 +39,15 @@ mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
 +    <span class="RsD">1865</span>.</p>
 </section>
 ```
+5. Try to make `<a>` elements for options and lists into navigation anchor points. GitHub enables [custom anchors](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#custom-anchors) with the `name` attribute.
+```diff
+-  <dt id="EXIT_SUCCESS"><a class="permalink" href="#EXIT_SUCCESS"><code class="Dv">EXIT_SUCCESS</code></a></dt>
++  <dt id="EXIT_SUCCESS"><a class="permalink" href="#EXIT_SUCCESS" name="EXIT_SUCCESS"><code class="Dv">EXIT_SUCCESS</code></a></dt>
+  <dd>Successful program execution.</dd>
+```
+* If the `name` value is prefixed with "#", the custom anchor does not work.
+* Don't add `name` attributes for `<a>` elements which direct users to a different page or website.
+
 Additional points:
 * The `class` attributes are redundant and can be removed if desired.
 * The `<a>` tags around section headers are redundant because GitHub adds section links for headings. Do not remove these tags because the rendering will change. This increases maintenance burden to keep all man page wiki pages consistent.

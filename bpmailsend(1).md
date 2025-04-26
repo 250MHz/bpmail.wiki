@@ -34,7 +34,7 @@
     endpoint <var class="Ar">dest_eid</var>.</p>
 <p class="Pp">The options are:</p>
 <dl class="Bl-tag">
-  <dt id="t"><a class="permalink" href="#t"><code class="Fl">-t</code></a>
+  <dt id="t"><a class="permalink" href="#t" name="t"><code class="Fl">-t</code></a>
     <var class="Ar">topic_id</var></dt>
   <dd>Send using the DTPC topic identified by <var class="Ar">topic_id</var>. By
       default, a topic ID of 25 is used.</dd>
@@ -52,13 +52,13 @@
   STATUS</a></h1>
 <p class="Pp">One of the following exit values will be returned:</p>
 <dl class="Bl-tag">
-  <dt id="EXIT_FAILURE"><a class="permalink" href="#EXIT_FAILURE"><code class="Dv">EXIT_FAILURE</code></a></dt>
+  <dt id="EXIT_FAILURE"><a class="permalink" href="#EXIT_FAILURE" name="EXIT_FAILURE"><code class="Dv">EXIT_FAILURE</code></a></dt>
   <dd>The operation failed or invalid usage. For example,
       <var class="Ar">topic_id</var> is out of range or could not be opened,
       <var class="Ar">profile_id</var> is out of range, data could not be read
       from standard input, data is too large to send, or ION and
       <a class="Xr">dtpcadmin(1)</a> are not initialized.</dd>
-  <dt id="EXIT_SUCCESS"><a class="permalink" href="#EXIT_SUCCESS"><code class="Dv">EXIT_SUCCESS</code></a></dt>
+  <dt id="EXIT_SUCCESS"><a class="permalink" href="#EXIT_SUCCESS" name="EXIT_SUCCESS"><code class="Dv">EXIT_SUCCESS</code></a></dt>
   <dd>Successful program execution.</dd>
 </dl>
 </section>

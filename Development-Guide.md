@@ -27,17 +27,17 @@ Several of these rules are taken or modified from JPL-D-60411. While following e
 * Use snake_case for naming variables and functions.
 * Use SCREAMING_SNAKE_CASE for constants and object-like macros.
 * Multiline comments that are delimited with `/*` and `*/` should have `*` aligned with the first line empty:
-```c
-/*
- * Multiline comment starting with /*. Make these real sentences. Fill them so
- * they look like real paragraphs.
- */
-```
-Don't include leading and trailing empty lines when using `//`:
-```c
-// Multiline comment starting with //. Make these real sentences. Fill them so
-// they look like real paragraphs.
-```
+  ```c
+  /*
+   * Multiline comment starting with /*. Make these real sentences. Fill them so
+   * they look like real paragraphs.
+   */
+  ```
+  Don't include leading and trailing empty lines when using `//`:
+  ```c
+  // Multiline comment starting with //. Make these real sentences. Fill them so
+  // they look like real paragraphs.
+  ```
 * Include libc, POSIX, and system headers with angle brackets. Other libraries and bpmail headers should be included quotes.
   * `clang-format` orders `#includes`. The `.clang-format` file should be written to order with the following format:
     1. The "main" include
@@ -57,15 +57,15 @@ Don't include leading and trailing empty lines when using `//`:
 * Use types from `<stdint.h>` in place of basic types.
   * This does not need to be followed when the variable is meant to store the return value for functions that return a basic type or for variables that are passed as arguments to functions that take basic types as their arguments.
 * Test pointers against `NULL`:
-```diff
--!(p = f())
-+(p = f()) == NULL
-```
+  ```diff
+  -!(p = f())
+  +(p = f()) == NULL
+  ```
 * Do not use `!` for tests unless it is a boolean, e.g., use:
-```diff
--if (!*p)
-+if (*p == '\0')
-```
+  ```diff
+  -if (!*p)
+  +if (*p == '\0')
+  ```
 * If a routine returns `void *`, do not cast their return value to any pointer types.
 * Do not use typedefs unless you're trying to hide what an object is.
 * In compound expressions with multiple sub-expressions the intended order of evaluation shall be made explicit with parentheses.

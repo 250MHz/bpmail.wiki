@@ -20,6 +20,8 @@ The above rules don't apply when quoting from a source outside of the wiki.
   ```
   In general, the maximum header depth to be included in the table of contents should not exceed `<h3>`.
 * Use sentence case (usually only the first word and proper names are capitalized) for page titles and section headings.
+* Explain your changes. The more radical or controversial an edit is, the greater the expectation for an edit summary is.
+* Use [discussions](https://github.com/250MHz/bpmail/discussions) to handle disagreements. Avoid edit wars.
 
 ## Man pages
 As of April 24, 2025, GitHub does not support rendering mdoc. bpmail man pages should be made available in a rendered format in the wiki. The following describes the process for creating a wiki page, using an imaginary "progname.1" mdoc document for illustration:

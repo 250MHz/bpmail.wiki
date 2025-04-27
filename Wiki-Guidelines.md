@@ -1,4 +1,4 @@
-# Man pages
+## Man pages
 As of April 24, 2025, GitHub does not support rendering mdoc. bpmail man pages should be made available in a rendered format in the wiki. The following describes the process for creating a wiki page, using an imaginary "progname.1" mdoc document for illustration:
 
 1. Convert mdoc to HTML with [mandoc(1)](https://man.openbsd.org/mandoc.1):

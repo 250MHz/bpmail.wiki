@@ -30,7 +30,7 @@ mandoc -I os= -K utf-8 -mdoc -T html -O fragment progname.1
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
   ALSO</a></h1>
 -<p class="Pp"><a class="Xr">bpmailsend(1)</a></p>
-+<p class="Pp"><a class="Xr">[bpmailsend(1)](bpmailsend(1))</a></p>
++<p class="Pp"><a class="Xr" href="bpmailsend(1)">bpmailsend(1)</a></p>
 -<p class="Pp"><cite class="Rs"><span class="RsA">Lewis Carroll</span>,
 +<p class="Pp"><span class="RsA">Lewis Carroll</span>,
     <i class="RsB">Alice's Adventures in Wonderland</i>,

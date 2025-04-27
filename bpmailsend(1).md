@@ -31,9 +31,12 @@
     encountered. The data is sent with Delay-Tolerant Payload Conditioning
     (DTPC) on topic <var class="Ar">topic_id</var> with transmission profile
     <var class="Ar">profile_id</var> to the DTPC application receiving at
-    endpoint <var class="Ar">dest_eid</var>. DTPC is implemented such that it
-    must send with service number 128, so an endpoint with this service number
-    must be added in <a class="Xr">bpadmin(1)</a>.</p>
+    endpoint <var class="Ar">dest_eid</var>.</p>
+<p class="Pp">The specified <var class="Ar">profile_id</var> must be added with
+    <a class="Xr">dtpcadmin(1)</a>. DTPC is implemented such that it must send
+    with service number 128, so an endpoint with this service number must be
+    added in <a class="Xr">bpadmin(1)</a> and <var class="Ar">dest_eid</var>
+    must be that endpoint.</p>
 <p class="Pp">The options are:</p>
 <dl class="Bl-tag">
   <dt id="t"><a class="permalink" href="#t" name="t"><code class="Fl">-t</code></a>
@@ -67,7 +70,8 @@
 <section class="Sh">
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
   ALSO</a></h1>
-<p class="Pp"><a class="Xr">bpmailrecv(1)</a> <a class="Xr">dtpcadmin(1)</a></p>
+<p class="Pp"><a class="Xr">bpmailrecv(1)</a>, <a class="Xr">bpadmin(1)</a>,
+    <a class="Xr">dtpcadmin(1)</a></p>
 <p class="Pp"><span class="RsA">Scott M. Johnson</span>,
     <span class="RsT">A method for delivery of SMTP messages over Bundle
     Protocol networks.</span>, <i class="RsI">Internet Engineering Task

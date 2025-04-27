@@ -14,7 +14,7 @@ The above rules don't apply when quoting from a source outside of the wiki.
   ```
   ## Contents
   * [Some h2 section](#some-h2-section)
-    * [A h3 section](#a-h3-section]
+    * [A h3 section](#a-h3-section)
     * [Another h3 section](#another-h3-section)
   * [Other h2 section](#other-h2-section)
   ```

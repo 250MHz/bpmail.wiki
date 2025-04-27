@@ -31,7 +31,9 @@
     encountered. The data is sent with Delay-Tolerant Payload Conditioning
     (DTPC) on topic <var class="Ar">topic_id</var> with transmission profile
     <var class="Ar">profile_id</var> to the DTPC application receiving at
-    endpoint <var class="Ar">dest_eid</var>.</p>
+    endpoint <var class="Ar">dest_eid</var>. DTPC is implemented such that it
+    must send with service number 128, so an endpoint with this service number
+    must be added in <a class="Xr">bpadmin(1)</a>.</p>
 <p class="Pp">The options are:</p>
 <dl class="Bl-tag">
   <dt id="t"><a class="permalink" href="#t" name="t"><code class="Fl">-t</code></a>
@@ -94,6 +96,6 @@
 </div>
 <table class="foot">
   <tr>
-    <td class="foot-date">April 24, 2025</td>
+    <td class="foot-date">April 26, 2025</td>
   </tr>
 </table>

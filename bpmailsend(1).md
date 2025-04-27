@@ -46,7 +46,7 @@
 </dl>
 <p class="Pp">For most use cases, <code class="Nm">bpmailsend</code> will
     receive messages destined for recipients at the other side of a DTN link
-    from a message transfer agent, and <a class="Xr">bpmailrecv(1)</a> will be
+    from a message transfer agent, and <a class="Xr" href="bpmailrecv(1)">bpmailrecv(1)</a> will be
     running at the other end of the link at endpoint
     <var class="Ar">dest_eid</var> and using topic
     <var class="Ar">topic_id</var> and will submit the data it receives from
@@ -70,7 +70,7 @@
 <section class="Sh">
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
   ALSO</a></h1>
-<p class="Pp"><a class="Xr">bpmailrecv(1)</a>, <a class="Xr">bpadmin(1)</a>,
+<p class="Pp"><a class="Xr" href="bpmailrecv(1)">bpmailrecv(1)</a>, <a class="Xr">bpadmin(1)</a>,
     <a class="Xr">dtpcadmin(1)</a></p>
 <p class="Pp"><span class="RsA">Scott M. Johnson</span>,
     <span class="RsT">A method for delivery of SMTP messages over Bundle
@@ -84,7 +84,7 @@
 <section class="Sh">
 <h1 class="Sh" id="BUGS"><a class="permalink" href="#BUGS">BUGS</a></h1>
 <p class="Pp">Due to bpmail consisting of two utilities
-    <code class="Nm">bpmailsend</code> and <a class="Xr">bpmailrecv(1)</a>, it
+    <code class="Nm">bpmailsend</code> and <a class="Xr" href="bpmailrecv(1)">bpmailrecv(1)</a>, it
     is not possible to simultaneously send and receive with a single topic ID on
     a node. To work around this, the sending and receiving parties need to
     prenegotiate what topics will be used for sending and receiving. For

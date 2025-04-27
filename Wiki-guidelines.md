@@ -1,3 +1,26 @@
+This page collects editing guidelines that define how editors should create certain kinds of pages.
+
+## Writing style
+* Use serial commas.
+* Use American English.
+* Prefer third person and passive voice.
+* Use lead-in sentences before blocks of code.
+
+The above rules don't apply when quoting from a source outside of the wiki.
+
+## Editing
+* Never use level 1 section headings (`<h1>`).
+* If a page has more than three headings (regardless of section level), add a table of contents with the following format:
+  ```
+  ## Contents
+  * [Some h2 section](#some-h2-section)
+    * [A h3 section](#a-h3-section]
+    * [Another h3 section](#another-h3-section)
+  * [Other h2 section](#other-h2-section)
+  ```
+  In general, the maximum header depth to be included in the table of contents should not exceed `<h3>`.
+* Use sentence case (usually only the first word and proper names are capitalized) for page titles and section headings.
+
 ## Man pages
 As of April 24, 2025, GitHub does not support rendering mdoc. bpmail man pages should be made available in a rendered format in the wiki. The following describes the process for creating a wiki page, using an imaginary "progname.1" mdoc document for illustration:
 

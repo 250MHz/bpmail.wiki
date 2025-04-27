@@ -17,7 +17,7 @@ The [`.editorconfig`](https://github.com/250MHz/bpmail/blob/main/.editorconfig) 
 ### Language server
 `meson setup` generates a [compilation database](https://clang.llvm.org/docs/JSONCompilationDatabase.html) in the build directory. The generated `compile_commands.json` is used by language servers (e.g., clangd and ccls) to interpret source code.
 
-For example, if the build directory is `build` from `meson setup build`, then we can make clangd find the compilation database with a `.clangd` file in the root of the source tree with the following contents:
+For example, if the build directory is `build` from `meson setup build`, then clangd can be configured to find the compilation database with a `.clangd` file in the root of the source tree with the following contents:
 ```
 CompileFlags:
   CompilationDatabase: build/

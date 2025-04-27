@@ -1,4 +1,4 @@
-This page collects editing guidelines that define how editors should create certain kinds of pages.
+This page collects editing guidelines that define how editors should create pages.
 
 ## Writing style
 * Use serial commas.

@@ -12,7 +12,7 @@ This article explains how to set up a development environment and coding guideli
 
 ## Development environment
 ### EditorConfig
-The [`.editorconfig`](https://github.com/250MHz/bpmail/blob/main/.editorconfig) file is available in the root of the source tree is an [EditorConfig](https://editorconfig.org/) file which helps the project maintain a consistent style. All files that Git normalizes should appear to have been created by an editor using this EditorConfig file.
+The [`.editorconfig`](https://github.com/250MHz/bpmail/blob/main/.editorconfig) file available in the root of the source tree is an [EditorConfig](https://editorconfig.org/) file which helps the project maintain a consistent style. All files that Git normalizes should appear to have been created by an editor using this EditorConfig file.
 
 ### Language server
 `meson setup` generates a [compilation database](https://clang.llvm.org/docs/JSONCompilationDatabase.html) in the build directory. The generated `compile_commands.json` is used by language servers (e.g., clangd and ccls) to interpret source code.

@@ -48,7 +48,7 @@ Several of these rules are taken or modified from JPL-D-60411. While following e
   // Multiline comment starting with //. Make these real sentences. Fill them so
   // they look like real paragraphs.
   ```
-* Include libc, POSIX, and system headers with angle brackets. Other libraries and bpmail headers should be included quotes.
+* Include libc, POSIX, and system headers with angle brackets. Other libraries and bpmail headers should be included with quotes.
   * `clang-format` orders `#includes`. The `.clang-format` file should be written to order with the following format:
     1. The "main" include
     2. A blank line

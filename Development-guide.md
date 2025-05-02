@@ -7,6 +7,7 @@ This article explains how to set up a development environment and coding guideli
 * [Coding](#coding)
   * [C](#c)
   * [Python](#python)
+  * [Meson(#meson)
   * [Shell scripts](#shell-scripts)
   * [Man pages](#man-pages)
 
@@ -92,6 +93,9 @@ Sort imports and format with single quoted strings with [Ruff](https://docs.astr
 ruff check --select I --fix [FILES]
 ruff format --config "format.quote-style = 'single'" [FILES]
 ```
+
+### Meson
+Format `meson.build` files with `meson format` using the default configuration.
 
 ### Shell scripts
 * Use `#!/bin/sh`.

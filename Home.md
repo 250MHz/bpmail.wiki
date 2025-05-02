@@ -1,3 +1,6 @@
+> [!NOTE]
+> This wiki **is in a state of significant expansion, and is not yet ready for use.** You are welcome to assist in its construction by editing it as well.
+
 Welcome to the bpmail wiki!
 
 bpmail is a work-in-progress application for gatewaying mail between SMTP environments in different internetworks separated by deep space links.

@@ -7,7 +7,7 @@ This article explains how to set up a development environment and coding guideli
 * [Coding](#coding)
   * [C](#c)
   * [Python](#python)
-  * [Meson(#meson)
+  * [Meson](#meson)
   * [Shell scripts](#shell-scripts)
   * [Man pages](#man-pages)
 

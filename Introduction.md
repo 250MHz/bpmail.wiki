@@ -10,3 +10,5 @@ There are three key components needed for emails to work. These components consi
 
 
 ## How DTNs Work
+
+Delay/Disruption Tolerant Networks (DTNs) are designed to reliably transmit data even in environments with frequent interruptions, long delays, or limited connectivity. Unlike traditional networking protocols that assume a stable end-to-end path, DTNs tolerate high latency and intermittent links by using a store-and-forward approach. In this model, data is temporarily buffered at intermediate nodes and held until a viable path becomes available. This enables communication in challenging environments such as deep space, remote rural areas, or disaster zones, where continuous connectivity cannot be guaranteed.

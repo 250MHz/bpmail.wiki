@@ -1,6 +1,7 @@
 Welcome to the bpmail wiki!
 
 ## Scott johnson Drafts
+Johnson’s idea assumes both Earth and Mars have independent internet networks where emails can work locally. Since IP does not connect the two networks, this is where Bundle Protocol (BP) is used to link both networks . Through a gateway MTA, Earth’s emails are routed to Mars which are handed off to a Bundle Protocol Application for bundling and transmission over a deep space link. Once received on the destination planet, the gateway parses the bundle payload and submits it to a MSA allowing it to complete its delivery through IP. Johnson’s design only addresses message transfer with interplanetary meaning scenarios where a user on Earth can access another planets mailbox or submit to a MSA is excluded with this concept.
 
 ## How Emails Work
 

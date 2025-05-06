@@ -29,7 +29,12 @@ bpmail uses the [GMime](https://github.com/jstedfast/gmime) library to parse MIM
 > [!NOTE]
 > The GMime package available through your system's package manager may not be built with Libidn2. If bpmail is built with such a GMime, then bpmail won't be able to handle internationalized domain names.
 
-Download the [latest release](https://github.com/jstedfast/gmime/releases) (e.g., "gmime-3.2.15.tar.xz") and unpack it with `tar`. For example, if the downloaded file is "gmime-3.2.15.tar.xz", then unpack it with `tar -xvzf gmime-3.2.15.tar.xz`.
+Download the 3.2.15 release ("gmime-3.2.15.tar.xz") from GMime's [releases page](https://github.com/jstedfast/gmime/releases), and unpack it with `tar`: 
+```
+$ tar -xvzf gmime-3.2.15.tar.xz
+```
+> [!NOTE]
+> Versions earlier than 3.2.15 may work, but bpmail has only been tested with 3.2.15.
 
 For more information on building GMime, see [`docs/reference/building.sgml`](https://github.com/jstedfast/gmime/blob/master/docs/reference/building.sgml) in the GMime source tree. The following is a short explanation that should be sufficient for bpmail users.
 

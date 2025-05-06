@@ -21,7 +21,76 @@ bpmail relies on [ION](https://github.com/nasa-jpl/ION-DTN) for all DTN related 
 
 bpmail uses Delay-Tolerant Payload Conditioning (DTPC), so the ION node that is using bpmail must have DTPC initialized and the DTPC clock and daemon running. In order for bpmail to send data out, a DTPC transmission profile must also be added. (DTPC transmission profiles only apply at the sending side. If bpmail is only used for receiving, then a DTPC profile is unnecessary.)
 
-In any production environment, BPSec policies should be used to authenticate incoming and outgoing bundles. See [Security_Policy_User_Manual.docx](https://github.com/nasa-jpl/ION-DTN/blob/current/Security_Policy_User_Manual.docx) in the root of the ION source tree for more information.
+In any production environment, BPSec policies should be used to authenticate incoming and outgoing bundles. See [`Security_Policy_User_Manual.docx`](https://github.com/nasa-jpl/ION-DTN/blob/current/Security_Policy_User_Manual.docx) in the root of the ION source tree for more information.
 
+## GMime
+bpmail uses the [GMime](https://github.com/jstedfast/gmime) library to parse MIME messages. GMime should be built with Libidn2 to handle internationalized domain names.
 
+> [!NOTE]
+> The GMime package available through your system's package manager may not be built with Libidn2. If bpmail is built with such a GMime, then bpmail won't be able to handle internationalized domain names.
 
+Download the [latest release](https://github.com/jstedfast/gmime/releases) (e.g., "gmime-3.2.15.tar.xz") and unpack it with `tar`. For example, if the downloaded file is "gmime-3.2.15.tar.xz", then unpack it with `tar -xvzf gmime-3.2.15.tar.xz`.
+
+For more information on building GMime, see [`docs/reference/building.sgml`](https://github.com/jstedfast/gmime/blob/master/docs/reference/building.sgml) in the GMime repository's source tree. The following is a short explanation that should be sufficient for bpmail users.
+
+GMime uses Autotools as its build system. After installing the dependencies (Glib and Libidn2), run the `configure` script. If Libidn2 is found, the `configure` script will note that Libidn2 is supported:
+```
+$ MAKE=gmake ./configure
+[...]
+Configuration:
+
+  Source code location:  .
+  Install prefix:        /usr/local
+  Compiler:              gcc
+
+  Documentation:         no
+
+  Profiling enabled:     no
+  Coverage enabled:      no
+
+  Large file support:    no
+  Console warnings:      no
+  PGP/MIME support:      yes (via GpgME)
+  S/MIME support:        yes (via GpgME)
+  libidn2 support:       yes
+
+  GObject introspection: yes
+  Vala bindings:         no
+```
+
+> [!TIP]
+> If running `configure` shows:
+> ```
+> checking preferred charset formats for system iconv... no
+> not found
+> ```
+> Try specifying a libiconv (either `gnu` or `native`):
+> ```
+> $ MAKE=gmake ./configure --with-libiconv=gnu
+> [...]
+> checking preferred charset formats for system iconv... yes
+> found
+> ```
+> Otherwise, continuing to build without libiconv can lead to an error:
+> ```
+> $ gmake
+> [...]
+>   CCLD     charset-map
+> /usr/local/bin/ld: charset-map.o: undefined reference to symbol 'libiconv_open'
+> /usr/local/bin/ld: /usr/local/lib/libiconv.so.2: error adding symbols: DSO missing from command line
+> collect2: error: ld returned 1 exit status
+> gmake[3]: *** [Makefile:817: charset-map] Error 1
+> ```
+
+After running `configure`, build with `gmake` and install as a substitute user:
+```
+$ gmake
+$ sudo gmake install
+```
+
+> [!IMPORTANT]
+> Meson uses `pkg-config` to handle the `gmime-3.0` dependency. To see what paths `pkg-config` searches for `.pc` files, use `pkg-config --variable pc_path pkg-config`. `gmake install` may install the `gmime-3.0.pc` file in a directory that's not in `pc_path`. In this case:
+> * Either move the `gmime-3.0.pc` file from its installed location to a path that `pkg-config` can find, or 
+> * When setting up a build directory for bpmail with Meson, specify additional paths for pkg-config with `--pkg-config-path`. For example, if `gmime-3.0.pc` is in the `/usr/local/lib/pkgconfig` directory, then use `meson setup --pkg-config-path "/usr/local/lib/pkgconfig" [builddir]`.
+
+[//]: # (might move this example for --pkg-config-path to a later section and just reference it here.)

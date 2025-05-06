@@ -21,7 +21,7 @@ bpmail relies on [ION](https://github.com/nasa-jpl/ION-DTN) for all DTN related 
 
 bpmail uses Delay-Tolerant Payload Conditioning (DTPC), so the ION node that is using bpmail must have DTPC initialized and the DTPC clock and daemon running. In order for bpmail to send data out, a DTPC transmission profile must also be added. (DTPC transmission profiles only apply at the sending side. If bpmail is only used for receiving, then a DTPC profile is unnecessary.)
 
-In any production environment, BPSec policies should be added to authenticate incoming and outgoing bundles. See [Security_Policy_User_Manual.docx](https://github.com/nasa-jpl/ION-DTN/blob/current/Security_Policy_User_Manual.docx) in the root of the ION source tree for more information.
+In any production environment, BPSec policies should be used to authenticate incoming and outgoing bundles. See [Security_Policy_User_Manual.docx](https://github.com/nasa-jpl/ION-DTN/blob/current/Security_Policy_User_Manual.docx) in the root of the ION source tree for more information.
 
 
 

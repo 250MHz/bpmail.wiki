@@ -1,9 +1,17 @@
 bpmail is expected to run on a subset of the Unix-like systems supported by ION. While bpmail's dependencies may work on more systems, building is only tested on Linux and FreeBSD.
 
-This page explains the dependencies that bpmail uses and how to build bpmail.
+This page explains bpmail's requirements and how to build bpmail from source.
+
+## General requirements
+* bpmail uses [Meson](https://mesonbuild.com/) as its build system.
+* C17-compliant C compiler. Either GCC or Clang are recommended.
+* C library with functionality from the 2008 edition of the POSIX standard (IEEE Standard 1003.1-2008).
+* The zlib compression library.
+
+Apart from Meson, the above requirements are usually pre-installed on most Linux distributions and FreeBSD.
 
 ## ION
-bpmail relies on ION for all DTN related operations. [ION's documentation](https://ion-dtn.readthedocs.io/en) includes a quick start guide which explains how to build and use ION. Users unfamiliar with ION are encouraged to read the quick start guide since bpmail relies on ION being properly configured.
+bpmail relies on [ION](https://github.com/nasa-jpl/ION-DTN) for all DTN related operations. [ION's documentation](https://ion-dtn.readthedocs.io/en) includes a quick start guide which explains how to build and use ION. Users unfamiliar with ION are encouraged to read the quick start guide since bpmail relies on ION being properly configured.
 
 > [!IMPORTANT]
 > Build ION with Mbed TLS 2.28.10 unless there is good reason not to. Without BPSec, ION cannot guarantee the authenticity of bundles.

@@ -31,7 +31,7 @@ bpmail uses the [GMime](https://github.com/jstedfast/gmime) library to parse MIM
 
 Download the [latest release](https://github.com/jstedfast/gmime/releases) (e.g., "gmime-3.2.15.tar.xz") and unpack it with `tar`. For example, if the downloaded file is "gmime-3.2.15.tar.xz", then unpack it with `tar -xvzf gmime-3.2.15.tar.xz`.
 
-For more information on building GMime, see [`docs/reference/building.sgml`](https://github.com/jstedfast/gmime/blob/master/docs/reference/building.sgml) in the GMime repository's source tree. The following is a short explanation that should be sufficient for bpmail users.
+For more information on building GMime, see [`docs/reference/building.sgml`](https://github.com/jstedfast/gmime/blob/master/docs/reference/building.sgml) in the GMime source tree. The following is a short explanation that should be sufficient for bpmail users.
 
 GMime uses Autotools as its build system. After installing the dependencies (Glib and Libidn2), run the `configure` script. If Libidn2 is found, the `configure` script will note that Libidn2 is supported:
 ```
@@ -70,6 +70,7 @@ Configuration:
 > [...]
 > checking preferred charset formats for system iconv... yes
 > found
+> [...]
 > ```
 > Otherwise, continuing to build without libiconv can lead to an error:
 > ```
@@ -80,6 +81,7 @@ Configuration:
 > /usr/local/bin/ld: /usr/local/lib/libiconv.so.2: error adding symbols: DSO missing from command line
 > collect2: error: ld returned 1 exit status
 > gmake[3]: *** [Makefile:817: charset-map] Error 1
+> [...]
 > ```
 
 After running `configure`, build with `gmake` and install as a substitute user:
@@ -89,8 +91,8 @@ $ sudo gmake install
 ```
 
 > [!IMPORTANT]
-> Meson uses `pkg-config` to handle the `gmime-3.0` dependency. To see what paths `pkg-config` searches for `.pc` files, use `pkg-config --variable pc_path pkg-config`. `gmake install` may install the `gmime-3.0.pc` file in a directory that's not in `pc_path`. In this case:
-> * Either move the `gmime-3.0.pc` file from its installed location to a path that `pkg-config` can find, or 
+> Meson uses `pkg-config` to handle the `gmime-3.0` dependency. To see what paths `pkg-config` searches for `.pc` files, use `pkg-config --variable pc_path pkg-config`. `gmake install` may install the `gmime-3.0.pc` file in a directory that's not in `pc_path`. In this case, either
+> * Move the `gmime-3.0.pc` file from its installed location to a path that `pkg-config` can find, or 
 > * When setting up a build directory for bpmail with Meson, specify additional paths for pkg-config with `--pkg-config-path`. For example, if `gmime-3.0.pc` is in the `/usr/local/lib/pkgconfig` directory, then use `meson setup --pkg-config-path "/usr/local/lib/pkgconfig" [builddir]`.
 
 [//]: # (might move this example for --pkg-config-path to a later section and just reference it here.)

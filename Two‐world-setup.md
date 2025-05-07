@@ -8,3 +8,10 @@ All Pi's will be connected to a USB-C power supply. The four non-relay node Pi's
 ## DNS Records
 
 ## Test Results
+We ran 3 different latency tests on the connections between the Earth node (EN) and the Earth Gateway node (EGw), the EGw and the Mars Gateway node (MGw), and finally the MGw and the Mars node (MN). The results are as follows:
+
+EN <--> EGw:
+
+EGw <--> MGw:
+
+MGw <-->MN:

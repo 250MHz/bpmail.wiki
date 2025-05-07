@@ -2,6 +2,14 @@ bpmail is expected to run on a subset of the Unix-like systems supported by ION.
 
 This page explains bpmail's requirements and how to build bpmail from source.
 
+## Contents
+* [General requirements](#general-requirements)
+* [ION](#ion)
+* [GMime](#gmime)
+* [c-ares](#c-ares)
+* [Test environment](#test-environment)
+* [Building from source](#building-from-source)
+
 ## General requirements
 * bpmail uses [Meson](https://mesonbuild.com/) as its build system.
 * C17-compliant C compiler. Either GCC or Clang are recommended.
@@ -101,3 +109,36 @@ $ sudo gmake install
 > * When setting up a build directory for bpmail with Meson, specify additional paths for pkg-config with `--pkg-config-path`. For example, if `gmime-3.0.pc` is in the `/usr/local/lib/pkgconfig` directory, then use `meson setup --pkg-config-path "/usr/local/lib/pkgconfig" [builddir]`.
 
 [//]: # (might move this example for --pkg-config-path to a later section and just reference it here.)
+
+## c-ares
+bpmail uses the [c-ares](https://c-ares.org/) library to perform DNS queries. The c-ares binary package available through your system's package manager will likely work. To build from source, see [INSTALL.md](https://github.com/c-ares/c-ares/blob/main/INSTALL.md) in the root of the c-ares source tree.
+
+> [!NOTE]
+> bpmail has only been tested with c-ares v1.34.5. Earlier versions may work but have not been tested. (Earlier than 1.28.0 will certainly not work since bpmail uses `ares_query_dnsrec()` which was added in 1.28.0).
+
+## Test environment
+To run the regression tests, Meson must be able to find a Python installation with [pytest](https://docs.pytest.org/en/stable/) and [dnslib](https://github.com/paulc/dnslib). It's recommended to install these packages in a [virtual environment](https://docs.python.org/3/library/venv.html). 
+
+At the root of the source tree, create and active the virtual environment, and install the packages before continuing with the instructions to build bpmail:
+```
+$ python3 -m venv .venv
+$ source .venv/bin/activate
+$ pip install pytest dnslib
+```
+
+## Building from source
+At the root of the source tree, initialize the build with `meson setup` and perform the build with `meson compile`:
+```
+$ meson setup build
+$ meson compile -C build
+```
+
+Install with:
+```
+$ meson install -C build
+```
+
+Uninstall with
+```
+$ ninja uninstall -C build
+```

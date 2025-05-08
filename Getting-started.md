@@ -39,7 +39,7 @@ bpmail uses the [GMime](https://github.com/jstedfast/gmime) library to parse MIM
 
 Download the 3.2.15 release ("gmime-3.2.15.tar.xz") from GMime's [releases page](https://github.com/jstedfast/gmime/releases), and unpack it with `tar`: 
 ```
-$ tar -xvzf gmime-3.2.15.tar.xz
+$ tar -xvf gmime-3.2.15.tar.xz
 ```
 > [!NOTE]
 > Versions earlier than 3.2.15 may work, but bpmail has only been tested with 3.2.15.

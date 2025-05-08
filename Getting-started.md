@@ -2,6 +2,9 @@ bpmail is expected to run on a subset of the Unix-like systems supported by ION.
 
 This page explains bpmail's requirements and how to build bpmail from source.
 
+> [!CAUTION]
+> bpmail is currently a proof of concept and should not be used in a production environment.
+
 ## Contents
 * [General requirements](#general-requirements)
 * [ION](#ion)

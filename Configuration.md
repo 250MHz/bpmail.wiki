@@ -60,6 +60,7 @@ Expanding on the Alice and Bob case described in [MX records](#mx-records), the 
 * Earth node sends with DTPC topic ID 10
 * Mars node sends with DTPC topic ID 20
 * Both nodes have a DTPC transmission profile with profile ID 34
+* The IPN record verification feature is not used
 
 ### Exim
 > [!NOTE]

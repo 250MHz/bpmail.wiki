@@ -135,10 +135,10 @@ $ meson compile -C build
 
 Install with:
 ```
-$ meson install -C build
+$ sudo meson install -C build
 ```
 
 Uninstall with
 ```
-$ ninja uninstall -C build
+$ sudo ninja uninstall -C build
 ```

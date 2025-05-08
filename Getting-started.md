@@ -133,12 +133,12 @@ $ meson setup build
 $ meson compile -C build
 ```
 
-Install with:
+Install with `meson install` as a substitute user:
 ```
 $ sudo meson install -C build
 ```
 
-Uninstall with
+Uninstall with `ninja uninstall` as a substitute user:
 ```
 $ sudo ninja uninstall -C build
 ```

@@ -8,6 +8,7 @@ bpmail depends on proper mail servers to provide data for input and to process b
 * [ION](#ion)
   * [DTPC](#dtpc)
   * [BPSec](#bpsec)
+* [MX records](#mx-records)
 * [Exim](#exim)
 * [Postfix](#postfix)
 
@@ -24,6 +25,29 @@ A real-world security configuration for ION requires understanding BPSec (see [R
 
 > [!IMPORTANT]
 > Wile BPSec provides the mechanism for implementing trust, whether a node should be trusted to gateway mail is an unsolved problem.
+
+## MX records
+Scott Johnson's interplanetary DNS design means that the MX record for the recipient's off-world domain (e.g., a .mars TLD) points to the sending gateway running bpmail. At the other world, the MX record for the message sender's domain points to the receiving gateway running bpmail.
+
+For example, suppose `alice@example.com` is sending a message to `bob@example.mars`. 
+
+On Earth, `example.mars` has a MX record pointing to a sending gateway. The MTA on the sending gateway locally delivers messages intended for `example.mars` to bpmailsend(1). 
+
+On Mars, `example.com` has a MX record pointing to a receiving gateway. bpmailrecv(1) receives the data from bpmailsend(1) and submits the message into its local SMTP environment.
+
+The same idea applies when sending from Mars to Earth. In summary, for Alice and Bob to have duplex communication, there should be four MX records.
+
+On Earth:
+| Domain | TTL | Class | Type | Priority | Host |
+| --- | --- | --- | --- | --- | --- |
+| example.com. | 1936 | IN | MX | 10  | _name that maps to A record for example.com mail server_ |
+| example.mars. | 1936 | IN | MX | 10  | _name that maps to A record for bpmail gateway_ |
+
+On Mars:
+| Domain | TTL | Class | Type | Priority | Host |
+| --- | --- | --- | --- | --- | --- |
+| example.com. | 1936 | IN | MX | 10  | _name that maps to A record for receiving gateway_|
+| example.mars. | 1936 | IN | MX | 10  | _name that maps to A record for example.mars mail server_ |
 
 ## Exim
 

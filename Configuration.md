@@ -75,7 +75,7 @@ On Earth, define a `bpmail_pipe` transport:
 bpmail_pipe:
   debug_print = "T: bpmail_pipe for $local_part@$domain"
   driver = pipe
-  command = "/usr/local/bin/bpmailsend -t 1 34 ipn:2.129"
+  command = "bpmailsend -t 1 34 ipn:2.129"
   use_bsmtp = true
 ```
 
@@ -89,8 +89,8 @@ bpmail:
 
 The Mars configuration is the same except for different parameters to bpmailsend(1) in the transport:
 ```diff
--  command = "/usr/local/bin/bpmailsend -t 1 34 ipn:2.129"
-+  command = "/usr/local/bin/bpmailsend -t 2 34 ipn:1.129"
+-  command = "bpmailsend -t 1 34 ipn:2.129"
++  command = "bpmailsend -t 2 34 ipn:1.129"
 ```
 And a different `domains` value in the router:
 ```diff
@@ -104,15 +104,15 @@ Receiving from Earth on Mars with bpmailrecv(1) and submitting to the local SMTP
 
 while true
 do
-    MAIL="$(/usr/local/bin/bpmailrecv --allow-invalid-mime -t 1)"
-    echo "$MAIL" | /usr/sbin/exim -v -bS
-    unset MAIL
+    bpmailrecv="$(bpmailrecv --allow-invalid-mime -t 1)"
+    echo "$bpmailrecv" | exim -v -bS
+    unset bpmailrecv
 done
 ```
 To receive from Mars on Earth, change the topic ID:
 ```diff
--    MAIL="$(/usr/local/bin/bpmailrecv --allow-invalid-mime -t 1)"
-+    MAIL="$(/usr/local/bin/bpmailrecv --allow-invalid-mime -t 2)"
+-    bpmailrecv="$(bpmailrecv --allow-invalid-mime -t 1)"
++    bpmailrecv="$(bpmailrecv --allow-invalid-mime -t 2)"
 ```
 
 > [!NOTE]

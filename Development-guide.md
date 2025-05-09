@@ -90,8 +90,8 @@ Several of these rules are taken or modified from JPL-D-60411. While following e
 ### Python
 Sort imports and format with single quoted strings with [Ruff](https://docs.astral.sh/ruff/):
 ```
-ruff check --select I --fix [FILES]
-ruff format --config "format.quote-style = 'single'" [FILES]
+$ ruff check --select I --fix [FILES]
+$ ruff format --config "format.quote-style = 'single'" [FILES]
 ```
 
 ### Meson

@@ -118,4 +118,6 @@ To receive from Mars on Earth, change the topic ID:
 > [!NOTE]
 > When using batch SMTP, bpmailrecv(1) needs the `--allow-invalid-mime` option or else it will reject the incoming data.
 
+bpmail does not perform any logging, but the script does output messages about SMTP connections and dialogues to standard error because of Exim's `-v` option.
+
 ### Postfix

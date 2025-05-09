@@ -2,6 +2,7 @@ This article explains how to set up a development environment and coding guideli
 
 ## Contents
 * [Development environment](#development-environment)
+  * [Dependencies](#dependencies)
   * [EditorConfig](#editorconfig)
   * [Language server](#language-server)
 * [Coding](#coding)
@@ -12,6 +13,9 @@ This article explains how to set up a development environment and coding guideli
   * [Man pages](#man-pages)
 
 ## Development environment
+### Dependencies
+See the [[Getting started|Getting-started]] page for information about dependencies and how to install them.
+
 ### EditorConfig
 The [`.editorconfig`](https://github.com/250MHz/bpmail/blob/main/.editorconfig) file available in the root of the source tree is an [EditorConfig](https://editorconfig.org/) file which helps the project maintain a consistent style. All files that Git normalizes should appear to have been created by an editor using this EditorConfig file.
 

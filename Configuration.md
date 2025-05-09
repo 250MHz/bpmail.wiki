@@ -75,7 +75,7 @@ On Earth, define a `bpmail_pipe` transport:
 bpmail_pipe:
   debug_print = "T: bpmail_pipe for $local_part@$domain"
   driver = pipe
-  command = "/usr/local/bin/bpmailsend -t 1 34 ipn:2.129"
+  command = "/path/to/bpmailsend -t 1 34 ipn:2.129"
   use_bsmtp = true
 ```
 
@@ -121,3 +121,73 @@ To receive from Mars on Earth, change the topic ID:
 bpmail does not perform any logging, but the script does output messages about SMTP connections and dialogues to standard error because of Exim's `-v` option.
 
 ### Postfix
+> [!CAUTION]
+> This section **contains unverified information**. Please help improve this section by verifying the configuration.
+> <!-- Remove this alert when the section has been verified -->
+
+> [!WARNING]
+> bpmail relies on the MTA to provide batch SMTP generation / processing which Postfix does not do. Messages given to bpmail because of Cc or Bcc recipients will not be properly submitted.
+
+At a sending gateway, the overall goal is to have mail destined for an off-world domain be given to bpmailsend(1). There are numerous ways to achieve this with Postfix, so this section is only describing one possible configuration.
+
+On the Earth gateway, define a pipe(8) based mail delivery transport for delivery via BP:
+```
+/etc/postfix/master.cf:
+    bp        unix  -       n       n       -       -       pipe
+      flags=ODR user=bpmail argv=/path/to/bpmailsend -t 1 34 ${nexthop}
+```
+This runs bpmailsend(1) after replacing $nexthop with the next-hop hostname (the Mars gateway EID). This assumes that there is a user with the "bpmail" username which has privileges to use bpmailsend(1).
+
+Specify that mail for the off-world domain should be delivered via BP to a specific EID in a transport(5) table:
+```
+/etc/postfix/transport:
+    example.mars     bp:ipn:2.129 
+```
+* Execute `postmap /etc/postfix/transport` whenever the `transport` file is changed.
+
+Enable `transport` table lookups:
+```
+/etc/postfix/main.cf:
+    transport_maps = hash:/etc/postfix/transport
+```
+
+The configuration at the Mars gateway changes the DTPC topic ID and the transport(5) table entry:
+```diff
+/etc/postfix/master.cf:
+    bp        unix  -       n       n       -       -       pipe
+-      flags=ODR user=bpmail argv=/path/to/bpmailsend -t 1 34 ${nexthop}
++      flags=ODR user=bpmail argv=/path/to/bpmailsend -t 2 34 ${nexthop}
+
+/etc/postfix/transport:
+-    example.mars     bp:ipn:2.129 
++    example.com      bp:ipn:1.129 
+```
+
+<!-- This doesn't scale well. Even if bpmail was rewritten to use a single topic ID for sending and receiving, if there are multiple outgoing links, you'd probably have different profile IDs. Maybe include that in the transport(5) table? -->
+
+Since this configuration just sends MIME messages with bpmail, bpmailrecv(1) does not have to output to Postfix just because the sender used Postfix. However, if Postfix is already the MTA at the receiving gateway, then it's likely desired that Postfix will also handle receiving from bpmailrecv(1). Receiving from Earth at the Mars gateway can be handled with a shell script using sendmail(1):
+```sh
+#!/bin/sh
+
+while true
+do
+    bpmailrecv="$(bpmailrecv --no-verify-ipn -t 1)"
+    echo "$bpmailrecv" | sendmail -t
+    unset bpmailrecv
+done
+```
+To receive from Mars on Earth, change the topic ID:
+```diff
+-    bpmailrecv="$(bpmailrecv --no-verify-ipn -t 1)"
++    bpmailrecv="$(bpmailrecv --no-verify-ipn -t 2)"
+```
+
+> [!NOTE]
+> If IPN records are not available in a world, then the `--no-verify-ipn` option should be used. Otherwise, bpmailrecv(1) will reject all messages.
+
+
+
+
+
+
+

@@ -30,6 +30,7 @@ example.earth    IN A 192.168.1.4
 example.com      IN A 192.168.1.3
 ```
 #### BIND9 Installation:
+_________________________
 Download Scott Johnson's custom `bmail` folder from this link on the terminal with `wget` and unpack it with `tar`:
 
 ```
@@ -48,7 +49,7 @@ $ cd bind9+ipn
 $ cd bind9-9.18.28
 ```
 
-When you are successfully able to get inside the correct directory, you will now have to installed the necessary dependencies:
+When you are successfully able to get inside the correct directory, you will now have to install the necessary dependencies:
 * First and foremost, make sure you have pytest downloaded to prevent any errors:
 
 ```
@@ -69,7 +70,7 @@ $ sudo apt install -y build-essential libssl-dev libcap-dev libuv1-dev libxml2-d
   * `libjson-c-dev`: Enables JSON support for statistics/logging modules.
   * `pkg-config`: Helps the compiler locate the above libraries during `./configure`.
 
-Now we have to configure the bind9 build and install the files under the "/usr/local" directory. Be sure to disable DoH since we want to just use standard DNS over UDP/TCP:
+Now we have to configure the bind9 build and install the files under the `/usr/local` directory. Be sure to disable DoH since we want to just use standard DNS over UDP/TCP:
 
 ```
 $ ./configure --prefix=/usr/local --disable-doh
@@ -100,20 +101,20 @@ Compiler: gcc
     gcc (Ubuntu 13.3.0-6ubuntu2-24.04) 13.3.0
     Copyright (C) 2023 Free Software Foundation, Inc.
 ```
-(If you want to add the disabled features to BIND9, you will need to install the features/flags and re-run `./configure` with the new flags (e.g., --enable-dnstap) you installed)
-
+> [!NOTE]
+> If some of the current disabled features are needed for BIND9, you are still able to enable them by installing the features and re-running `./configure` with the flags/features you installed like `./configure --prefix=/usr/local --enable-dnstap`. Once configured you'll need to rebuild BIND9 once again.
 
 Once `./configure` completes without errors, compile the source code using:
 ```
 $ make
 ```
 
-After compilation finishes, install the binaries to the specified directory (e.g, `/usr/local/`) using the command line below which places all files, libraries, and configuration templates into the custom build path:
+After the compilation finishes, install the binaries to the specified directory (e.g, `/usr/local/`) using the command line below which places all files, libraries, and configuration templates into the custom build path:
 ```
 $ sudo make install
 ``` 
 
-Once you have built BIND9, you should get this in return showing you were the libraries are stored:
+Once you have built BIND9, you should get this in return showing you where the libraries are currently stored:
 ```
 --------------------------------------------
 Libraries have been installed in:
@@ -121,7 +122,7 @@ Libraries have been installed in:
 --------------------------------------------
 ```
 
-We want to make sure BIND9 can properly run as a service, we need to make sure the system can locate its shared libraries. Since we installed BIND9 to a custom directory (`/usr/local`), its `.so` (shared objects) files are stored in a non-standard location (`/usr/local/lib/bind`). We can add this path to the system's library search configs to make the libraries discoverable:
+We want to make sure BIND9 can properly run as a service and we need to make sure the system can locate the shared libraries. Since we installed BIND9 to a custom directory (`/usr/local`), its `.so` (shared objects) files are stored in a non-standard location (`/usr/local/lib/bind`). To fix this, we can add this path to the system's library search configurations to make the libraries discoverable:
 ```
 $ echo "/usr/local/lib/bind" | sudo tee /etc/ld.so.conf.d/bind9.conf
 ```
@@ -131,27 +132,30 @@ After the command creates a config file, update the list of library directories:
 $ sudo ldconfig
 ```
 
-The system should be able to automatically locate shared libraries and other BIND9 components. You can now verify that BIND9 was installed correctly by checking the version:
+The system should be able to automatically locate the shared libraries and other BIND9 components. You can now verify that BIND9 was installed correctly by checking the version:
 ```
 $ /usr/local/sbin/named -v
 ```
 
 #### BIND9 Zone Files Setup
-To make DNS work in our custom network setup, we need to manually define how domain names map to IP addresses of our Raspberry Pi nodes. This is where zone files and `named.conf` configuration file come in.
+____________________________
+To make DNS work in our custom network setup, we need to manually define how domain names map to the IP addresses of our Raspberry Pi nodes. This is where the zone files and the `named.conf` configuration file come into place.
   * `named.conf` is the main configuration file for BIND9. It tells the DNS server:
     * Where to find the given zone files.
     * What domains (zones) it should manage.
   * Zone files store the actual DNS records
     * For example, `example.earth. IN A 192.168.1.4` tells the DNS server that `example.earth.` points to IP `192.168.1.4`
 
-(THIS APPLIES TO BOTH NON-GATEWAY NODES)
+> [!IMPORTANT]
+> Creating a configuration directory and configuration file based on the steps below applies for BOTH non-gateway nodes. Be sure to keep the same names as well.
+
 To begin, on both non-gateway nodes we need to create a configuration directory and `cd` into it once created, this is where BIND will look for the zone and configuration files:
 ```
 $ sudo mkdir -p /usr/local/etc/namedb
 $ cd /usr/local/etc/namedb
 ```
 
-On both non-gateway nodes, create a configuration file `named.conf` inside the `../etc` directory. This is where we will manually set our server settings and insert our domains we plan to use:
+Now you need to create a configuration file `named.conf` inside the `../etc` directory. This is where you will manually set the server settings and insert the domains you plan to use:
 ```
 $ sudo nano /usr/local/etc/named.conf
 ```
@@ -159,10 +163,9 @@ $ sudo nano /usr/local/etc/named.conf
 > [!IMPORTANT]
 > These specific files correspond to the Earth non-gateway! Make sure to not confuse any of them to prevent errors. Each non-gateway node has its own specific zone files that correspond to it
 
-Inside the named.conf, insert this inside the file:
-
+For the Earth non-gateway, once the `named.conf` is created with `nano`, insert this inside the file:
 ```
-// Main Server-wide settingsT
+// Main Server-wide settings
 options {
     // Tells BIND where to find zone files (working directory)
     directory "/usr/local/etc/namedb";
@@ -189,14 +192,177 @@ zone "example.mars." {
     file "db.example.mars";
 };
 
-// Deinfe zone to authoritative for
+// Define zone to authoritative for
 zone "example.com." {
-    // make serverthe authoritative master for this zone
+    // make server the authoritative master for this zone
     type master;
 
    // zone file name
    file "db.example.com";
 };
+```
+
+Based on the `named.conf` file, there are two zone files being used in the Earth non-gateway node which are `example.mars` and `example.com`. We will need to create the zone files which can be seen down below:
+
+First, create the zone file for `example.com.` using `nano` in the correct directory:
+```
+$ sudo nano /usr/local/etc/namedb/db.example.com
+```
+
+* Once inside `db.example.com`, insert this inside the zone file:
+
+```
+$ORIGIN example.com.  ; designates the start of this zone file in the namespace
+$TTL 1h               ; default expiration time of all resource records without their own TTL value
+@                 IN  SOA     ns.example.com. admin.example.com. (
+                                  1111111111     ; Serial
+                                  1d             ; Refresh
+                                  2h             ; Retry
+                                  4w             ; Expire
+                                  1h)            ; Minimum TTL
+@                 IN  A       192.168.1.3       ; Local IPv4 address for example.com
+mail              IN  A       192.168.1.3       ; Local IPv4 address for example.com
+@                 IN  NS      ns.example.com.    ; Name server for example.com.
+@                 IN  MX      10 mail.example.com.    ; Mail server for example.com
+ns                IN  A   192.168.1.3
+```
+
+Once created, you will now need to create the zone file for `example.mars.` using `nano` once again in the same directory:
+
+```
+$ sudo nano /usr/local/etc/namedb/db.example.mars
+```
+
+* Once inside `db.example.mars`, insert this inside the file:
+```
+$ORIGIN example.mars.  ; designates the start of this zone file in the namespace
+$TTL 1h               ; default expiration time of all resource records without their own TTL value
+@                 IN  SOA     ns.example.mars. admin.example.mars. (
+                                  1111111111     ; Serial
+                                  1d             ; Refresh
+                                  2h             ; Retry
+                                  4w             ; Expire
+                                  1h)            ; Minimum TTL
+@                 IN  A       192.168.1.4       ; Local IPv4 address for example.mars
+@                 IN  NS      ns.example.mars.    ; Name server for example.mars.
+mail              IN  A       192.168.1.4
+@                 IN  MX      10 mail.example.mars.    ; Mail server for example.mars
+@                 IN IPN      5
+ns                IN  A       192.168.1.3 ; Alias for name server (points to example.mars.)
+```
+
+> [!IMPORTANT]
+> The files down below are now needed for the Mars non-gateway node now. The zone files and a `named.conf` file will still be needed as well but with different configurations. Make sure to not confuse these files.
+
+For the Mars non-gateway node, once the `named.conf` is created with `nano`, insert this inside the file:
+```
+// Main server-wide settings
+options {
+    // Tells BIND where to find zone files (working directory)
+    directory "/usr/local/etc/namedb";
+
+    // Listen for DNS queries only o n local host, post 1053
+    // (to keep it simple: controls which IP and port BIND listens on)
+    listen-on port 53 { any; };
+
+    // Allow any IP to make DNS queires (for local testing purposes)
+    allow-query { any; };
+
+    // Disable recursion
+    recursion no;
+
+    dnssec-validation no;
+};
+
+//Define zones to authoritative for
+zone "example.mars." {
+     // Makes it so this server is the authoritative master for this zone
+     type master;
+
+     // zone file name
+     file "db.example.mars";
+};
+
+//Define zones to authoritative for
+zone "example.com." {
+     // Makes it so this server is the authoritative master for this zone
+     type master;
+
+     // zone file name
+     file "db.example.com";
+};
+```
+
+Similar to the Earth non-gateway, the `named.conf` us using two zone files which will now be needed for `example.mars.` and `example.com`. 
+
+To start off you can create the zone file for `example.com.` using `nano` in the correct directory:
+```
+$ sudo nano /usr/local/namedb/db.example.com
+```
+
+* Once inside the `db.example.com`, insert this inside the file:
+
+```
+$ORIGIN example.com.  ; designates the start of this zone file in the namespace
+$TTL 1h               ; default expiration time of all resource records without their own TTL value
+@                 IN  SOA     ns.example.com. admin.example.com. (
+                                  1111111111     ; Serial
+                                  1d             ; Refresh
+                                  2h             ; Retry
+                                  4w             ; Expire
+                                  1h)            ; Minimum TTL
+@                 IN  A       192.168.1.5       ; Local IPv4 address for example.com
+@                 IN  NS      ns.example.com.    ; Name server for example.com.
+mail              IN  A       192.168.1.5       ; Local IPv4 address for example.com
+@                 IN  MX      10 mail.example.com.    ; Mail server for example.com
+@                 IN  IPN     4
+ns                IN  A   192.168.1.6
+```
+
+You will now need to create the zone file for `example.mars.` using `nano` once again in the same directory:
+```
+$ sudo nano /usr/local/etc/namedb/db.example.mars
+```
+
+* Once inside `db.example.mars` using `nano`, insert this inside the file:
+```
+$ORIGIN example.mars.  ; designates the start of this zone file in the namespace
+$TTL 1h               ; default expiration time of all resource records without their own TTL value
+@                 IN  SOA     ns.example.mars. admin.example.mars. (
+                                  1111111111     ; Serial
+                                  1d             ; Refresh
+                                  2h             ; Retry
+                                  4w             ; Expire
+                                  1h)            ; Minimum TTL
+@                 IN  A       192.168.1.6       ; Local IPv4 address for example.mars
+mail                 IN  A       192.168.1.6       ; Local IPv4 address for example.mars
+@                 IN  NS      ns.example.mars.    ; Name server for example.mars.
+@                 IN  MX      10 mail.example.mars.    ; Mail server for example.mars
+ns                IN  A   192.168.1.6                  ; Alias for name server (points to example.mars.)
+```
+
+Now that both non-gateway nodes are setup with the `named.conf` file and zone files. You can now start BIND9 manually to start testing the zone files.:
+```
+sudo /usr/local/sbin/named -c /usr/local/etc/named.conf -g
+```
+* `-c`: specifies your config file
+* `-g`: keeps BIND in the foreground to see log directly
+
+When starting BIND9 manually, make sure your output contains these in it or something similar indicating that it ran correctly:
+```
+zone earth.local/IN: loaded serial 1
+all zones loaded
+running
+```
+
+Now that BIND9 was started correctly, open a second terminal and use `dig` to query into the zone files:
+```
+[INSERT DIG COMMAND FOR ZONE FILES]
+```
+
+If the `dig` command runs without errors, you should get something similar to this indicating BIND works correctly. `Status` will indicate whether there are any errors in the zone file:
+```
+[INSERT DIG COMMAND OUTPUT]
 ```
 ## DNS Records
 

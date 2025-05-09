@@ -75,7 +75,7 @@ On Earth, define a `bpmail_pipe` transport:
 bpmail_pipe:
   debug_print = "T: bpmail_pipe for $local_part@$domain"
   driver = pipe
-  command = "bpmailsend -t 1 34 ipn:2.129"
+  command = "/usr/local/bin/bpmailsend -t 1 34 ipn:2.129"
   use_bsmtp = true
 ```
 

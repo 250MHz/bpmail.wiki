@@ -1,4 +1,4 @@
-##Integrity vs Confidentiality
+## Integrity vs Confidentiality
 
 These principles for Information come from the CIA triad:
 C -> Confidentiality

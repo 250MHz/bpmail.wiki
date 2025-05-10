@@ -66,3 +66,5 @@ The Bib extension Block will be added to the source node which will the local Ga
                  +----------------+             +----------------+               +----------------+
                  BIB Added to Bundle              BIB unchecked                   Security Acceptor
                                                                                      BIB Checked
+
+These configurations are made by first loading a 32-bit HMAC into the ionsecrc ION executable, after this is loaded to the ionsecadmin database we will then run all the configurations in a file similar to Json into the bpsecadmin. From here the policies will be set in compliance with our design, the BPSec configuration file when finished will be found in the loopback.rc file of the code.

@@ -4,13 +4,21 @@
 
 This page provides an overview of bpmail's architecture and internal design decisions.
 
+## Contents
+* [Architecture overview](#architecture-overview)
+  * [Data format](#data-format)
+  * [Operation](#operation)
+* [Internal design](#internal-design)
+  * [bpmailsend](#bpmailsend)
+  * [bpmailrecv](#bpmailrecv)
+
 ## Architecture overview
 bpmail enables a gateway SMTP system (as defined in [Section 2.3.10 of RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321#section-2.3.10)) to enable a SMTP transaction to work across a non SMTP environment. Unlike usual gateways, there is no interest in enabling mail to be addressed and delivered within the non SMTP environment. 
 
 ### Data format
 The SMTP transaction needs to work without round-trip communication between the gateways. All information needed to start and complete the SMTP transaction at the receiving end needs to be transmitted at once. [RFC 2442](https://datatracker.ietf.org/doc/html/rfc2442) defines the application/batch-smtp media type. The specification doesn't give examples of an application/batch-SMTP object. The only software that the bpmail authors are aware of that can generate and process batch SMTP is Exim, and Exim's source code and documentation does not seem to have ever mentioned RFC 2442. RFC 2442 is also labeled as "legacy" as is not endorsed by the IETF. 
 
-Given the lack of resources on application/batch-SMTP, RFC 2442 should only be read by bpmail developers to understand how a SMTP transaction can be frozen, but a batch SMTP implementation need not strictly follow RFC 2442 and should likely be based on Exim's implementation which is what most users think about when they hear "batch SMTP".
+Given the lack of resources on the application/batch-SMTP media type, RFC 2442 should only be read by bpmail developers to understand how a SMTP transaction can be frozen, but a batch SMTP implementation need not strictly follow RFC 2442 and should likely be based on Exim's implementation which is what most users think about when they hear "batch SMTP".
 
 ### Operation
 Given the ability to freeze and thaw a SMTP transaction, the operation is straightforward. When a SMTP transaction arrives at its destination at a gateway mail system, rather than outputting a message to a MDA, a batch SMTP object should be generated and given to bpmailsend(1) as standard input. 
@@ -19,121 +27,31 @@ bpmailsend(1) compresses the batch SMTP object and sends it to the receiving gat
 
 The user is responsible for processing the batch SMTP object and submitting into the world's local SMTP environment. 
 
+## Internal design
+### bpmailsend
+bpmailsend(1) is implemented in a single C file: `bpmailsend.c`. The code is simple: read from standard input until encountering the null character, compress the data with zlib, and then send the message using `dtpc_send()`.
 
+To send with ION, data needs to be written to the SDR, so there are three writes occurring. From standard input into a buffer allocated with getdelim(3), compressing the data and then storing it into a smaller buffer, and then allocating space in the SDR and copying the compressed data into the SDR. This is an unnecessary amount of copying. Ideally, data  should be read from standard input, compressed, and then stored in the SDR in just one write without creating multiple buffers. The difficulty here is knowing how large the data is from standard input without having to read up to the null character since inserting into the SDR and the API for sending with BP requires the size of the data as an argument.
 
-## Main architecture
+The program takes ownership of a DTPC topic ID with `dtpc_open()`. Since only one process can own a topic at a time, splitting sending and receiving into separate programs means that a node cannot run bpmailsend(1) and bpmailrecv(1) with the same topic ID. This is a major limitation which can be addressed by sharing ownership of the topic ID between the two running processes (bpmailrecv(1) can call `dtpc_close()` when sending needs to happen) or by removing DTPC altogether (see [issue #28](https://github.com/250MHz/bpmail/issues/28)).
 
-This page explains the high-level architecture behind the bpmailsend.c and bpmailrecv. utilities. These tools handle MIME message delivery using DTPC (Delay-Tolerant Payload Conditioning) with compression and SDR(Shared Data Region) storage.
+zstd or Brotli should probably be used as the compression library; they offer better density than zlib with comparable speeds. zlib is used in the implementation only due to convenience.
 
-## Bpmailsend.c - Sending Email Payloads
-# Purpose
+### bpmailrecv
+bpmailrecv(1) is implemented in a single C file: `bpmailrecv.c`. Receiving is more complicated than sending.
 
-bpmailsend.c reads MIME-fomatted data from standard input, compresses it using it zlib, and transmit it using the DTPC protocol to a configured destination EID(Endpoint ID).
+The c-ares library is initialized if the `--no-verify-ipn` option is not used. bpmailrecv(1) acquires ownership of a DTPC topic ID and then blocks until it receives data at the topic. When data is received, it uses malloc(3) to create a buffer to read and store from the SDR. Another `malloc()` call occurs when dynamically decompressing the data with zlib. The GMime library is initialized and attempts to read the decompressed buffer.
 
-# Argument Parsing
+> [!NOTE]
+> As of May 9, 2025, the decompressed data is just read directly without checking to see if the message is a batch SMTP object. Since batch SMTP objects are not MIME messages (only the DATA of the envelope is expected to be a MIME message), using GMime to parse the decompressed data should always fail.
 
-```
-while ((ch = getopt(argc, argv, "t:")) != -1) {
-    // Parse optional topic ID
-}
-```
+If GMime cannot parse the data, then the operation fails by default and bpmailrecv(1) returns an error code. However, if the `--allow-invalid-mime` option is used, then bpmailrecv(1) exits successfully and outputs the decompressed data to standard output.
 
-* Supports -t <topic_id> to select the DTPC topic (default is 25).
-* Expects two final positional arguments: profile_id and dest_eid.
+If `--no-verify-ipn` is not used, bpmailrecv(1) will attempt to verify that the source node number is listed in the IPN records of the domains of the addresses in the RFC5322.From header.
 
-```
-if (argc != 2) usage();
+* ION only provides the source EID as a string, so various functions from `<string.h>` are used to extract the node number from the old IPN URI format (`ipn:node_number:service_number`) which is converted to an `unsigned long long` with strtoull(3).
+* `InternetAddressMailbox` structs are obtained with `internet_address_list_get_address()`. From each struct, the address is encoded with Internationalizing Domain Names in Applications with `internet_address_mailbox_get_idn_addr()`, and the domain is assumed to be the substring after the `@` character.
+* ares_query_dnsrec(3) is used to make queries to each domain for IPN records (see [I-D.johnson-dns-ipn-cla](https://datatracker.ietf.org/doc/draft-johnson-dns-ipn-cla/07/)). IPN records store an unsigned 64-bit integer in big-endian. Since IPN types are obscure, the record value has to be access as raw bytes with ares_dns_rr_get_bin(3). The value is converted to the system's local endianness and compared with the source node's node number.
+* If any domain does not list the source node's node number in an IPN record, then verification fails and bpmailrecv(1) does not output any data.
 
-profile_id = strtoul(argv[0], ...);
-dest_eid = argv[1];
-```
-
-# DTPC Setup
-```
-dtpc_attach();
-dtpc_open(topic_id, NULL, &sap);
-sdr = bp_get_sdr();
-```
-
-* Attaches to the DTPC system
-* Open the selected topic
-* Gets a handle to the SDR(Shared data region)
-
-```
-ssize_t content_size = getdelim(&content, &content_cap, '\0', stdin);
-```
-
-* Reads the entire MIME message from stdin into memory
-* Uses getdelim() to read until EOF
-
-# Compress the Input
-
-```
-uLong compressed_size = compressBound(content_size);
-Bytef *compressed = malloc(compressed_size);
-```
-
-```
-compress(compressed, &compressed_size, (Bytef *)content, content_size);
-```
-
-* Uses zlib's compress() to reduce message size
-* compressBound() ensures enough space is allocated
-
-# Store in SDR
-
-```
-sdr_begin_xn(sdr);
-SdrObject adu_payload = sdr_insert(sdr, compressed, compressed_size);
-sdr_end_xn(sdr);
-```
-
-* SDR transactions are used to safely insert data
-* sdr_insert() stores the payload and returns a handle to it
-* SDR = a transactional memory system used by DTN
-
-# Send the Payload
-
-```
-dtpc_send(profile_id, sap, dest_eid, ..., adu_payload, compressed_size);
-```
-
-* Sends the payload using DTPC's API
-* Includes profile ID, destination EID, and the SDR object handle
-
-# Bpmailrecv.c - Receiving Emails
-
-# Receive DTPC Payload
-
-```
-dtpc_receive(sap, &dlv, BP_BLOCKING);
-```
-
-* Waits for a payload to arrive.
-
-```
-sdr_read(sdr, received_data, dlv.item, dlv.length);
-```
-
-* Reads compressed payload from SDR using the handle
-
-# Decompress Payload
-
-```
-Bytef *decompressed = inflate_dynamic((const Bytef *)received_data, dlv.length, &decompressed_size);
-```
-
-* Uses a dynamic buffer with zlib's inflate() to decompress the message
-* Handles growing the buffer if output expands during decompression
-
-# MIME Parsing with GMime
-
-```
-GMimeStream *istream = g_mime_stream_mem_new_with_buffer(...);
-GMimeParser *parser = g_mime_parser_new_with_stream(istream);
-GMimeMessage *message = g_mime_parser_construct_message(parser, NULL);
-```
-
-* Constructs a MIME message from the decompressed buffer
-* Uses the GMime library
-
+Afterwards, Return-Path headers are stripped from the message. A `GMimeStream` to standard output is created with `g_mime_stream_pipe_new(fileno(stdout))`, and the modified message is written to this stream while formatting line endings with CRLF with the `GMIME_NEWLINE_FORMAT_DOS` option.

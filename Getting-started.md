@@ -114,7 +114,7 @@ $ sudo gmake install
 [//]: # (might move this example for --pkg-config-path to a later section and just reference it here.)
 
 ## c-ares
-bpmail uses the [c-ares](https://c-ares.org/) library to perform DNS queries. The c-ares binary package available through your system's package manager will likely work. To build from source, see [INSTALL.md](https://github.com/c-ares/c-ares/blob/main/INSTALL.md) in the root of the c-ares source tree.
+bpmail uses the [c-ares](https://c-ares.org/) library to perform DNS queries. The c-ares binary package available through your system's package manager will likely work. To build from source, see [`INSTALL.md`](https://github.com/c-ares/c-ares/blob/main/INSTALL.md) in the root of the c-ares source tree.
 
 > [!NOTE]
 > bpmail has only been tested with c-ares v1.34.5. Earlier versions may work but have not been tested. (Earlier than 1.28.0 will certainly not work since bpmail uses `ares_query_dnsrec()` which was added in 1.28.0).

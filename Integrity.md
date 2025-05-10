@@ -2,7 +2,7 @@
 
 These principles for Information come from the CIA triad:
 <br>
-> C -> Confidentiality `<br>`
+> C -> Confidentiality <br>
 > I -> Integrity,
 > A -> Availability
 

@@ -55,3 +55,5 @@ If `--no-verify-ipn` is not used, bpmailrecv(1) will attempt to verify that the 
 * If any domain does not list the source node's node number in an IPN record, then verification fails and bpmailrecv(1) does not output any data.
 
 Afterwards, Return-Path headers are stripped from the message. A `GMimeStream` to standard output is created with `g_mime_stream_pipe_new(fileno(stdout))`, and the modified message is written to this stream while formatting line endings with CRLF with the `GMIME_NEWLINE_FORMAT_DOS` option.
+
+bpmailrecv(1) needs to obtain ownership of a DTPC topic ID while blocking. Criticism of this design from the [bpmailsend](#bpmailsend) section applies here as well.

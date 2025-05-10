@@ -55,3 +55,14 @@ https://datatracker.ietf.org/doc/rfc9172/
 For our current prototype we had configured Bundles to only implement BIB as opposed to both BIB and BCB. 
 
 The Bib extension Block will be added to the source node which will the local Gateway in this case, from here the configurations will have the relay nodes without checking the BIB block, only the destination node will work as the security acceptor and check for Integrity of the Bundle. 
+
+                     Source Node                    Relay Node                   Destination Node
+                 +================+             +================+               +================+
+                 | Primary Block  |             | Primary Block  |               | Primary Block  |
+                 +----------------+             +----------------+               +----------------+
+                 | Payload Block  |---------->  | Payload Block  | ------------> | Payload Block  |  
+                 +----------------+             +----------------+               +----------------+
+                 | BIB  Block     |             | BIB Block      |               | BIB Block      |
+                 +----------------+             +----------------+               +----------------+
+                 BIB Added to Bundle              BIB unchecked                   Security Acceptor
+                                                                                     BIB Checked

@@ -13,7 +13,9 @@ This page provides an overview of bpmail's architecture and internal design deci
   * [bpmailrecv](#bpmailrecv)
 
 ## Architecture overview
-bpmail enables a gateway SMTP system (as defined in [Section 2.3.10 of RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321#section-2.3.10)) to enable a SMTP transaction to work across a non SMTP environment. Unlike usual gateways, there is no interest in enabling mail to be addressed and delivered within the non SMTP environment. 
+bpmail enables a gateway SMTP system (as defined in [Section 2.3.10 of RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321#section-2.3.10)) to enable a SMTP transaction to work across a non SMTP environment. Unlike usual gateways, there is no interest in enabling mail to be addressed and delivered within the non SMTP environment.
+
+The generalized case to handle is two SMTP environments on separate internetworks that are only connected with BP. SMTP works in both environments up to gateways which are running bpmail. bpmail's responsibility is to enable SMTP transactions destined for the other world to work across the BP environment.
 
 ### Data format
 The SMTP transaction needs to work without round-trip communication between the gateways. All information needed to start and complete the SMTP transaction at the receiving end needs to be transmitted at once. [RFC 2442](https://datatracker.ietf.org/doc/html/rfc2442) defines the application/batch-smtp media type. The specification doesn't give examples of an application/batch-SMTP object. The only software that the bpmail authors are aware of that can generate and process batch SMTP is Exim, and Exim's source code and documentation does not seem to have ever mentioned RFC 2442. RFC 2442 is also labeled as "legacy" and is not endorsed by the IETF. 
@@ -26,6 +28,8 @@ Given the ability to freeze and thaw a SMTP transaction, the operation is straig
 bpmailsend(1) compresses the batch SMTP object and sends it to the receiving gateway that is running bpmailrecv(1). bpmailrecv(1) decompresses the batch SMTP object, removes the Return-Path header per [Section 4.4 of RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321#section-4.4), optionally checks the domains of addresses in the RFC5322.From header for IPN (RRTYPE 264) records to see if the sending ION node is permitted to gateway for the domain, and then outputs the batch SMTP process to standard output.
 
 The user is responsible for processing the batch SMTP object and submitting into the world's local SMTP environment. 
+
+![Data flow diagram showing how bpmailsend and bpmailrecv handle data with other components](https://github.com/user-attachments/assets/0c5670dd-0994-4b93-9857-19a2558628e3)
 
 ## Internal design
 ### bpmailsend

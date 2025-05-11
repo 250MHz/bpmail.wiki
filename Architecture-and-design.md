@@ -11,6 +11,7 @@ This page provides an overview of bpmail's architecture and internal design deci
 * [Internal design](#internal-design)
   * [bpmailsend](#bpmailsend)
   * [bpmailrecv](#bpmailrecv)
+* [Regression tests](#regression-tests)
 
 ## Architecture overview
 bpmail enables a gateway SMTP system (as defined in [Section 2.3.10 of RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321#section-2.3.10)) to enable a SMTP transaction to work across a non SMTP environment. Unlike usual gateways, there is no interest in enabling mail to be addressed and delivered within the non SMTP environment.
@@ -61,3 +62,12 @@ If `--no-verify-ipn` is not used, bpmailrecv(1) will attempt to verify that the 
 Afterwards, Return-Path headers are stripped from the message. A `GMimeStream` to standard output is created with `g_mime_stream_pipe_new(fileno(stdout))`, and the modified message is written to this stream while formatting line endings with CRLF with the `GMIME_NEWLINE_FORMAT_DOS` option.
 
 bpmailrecv(1) needs to obtain ownership of a DTPC topic ID while blocking. Criticism of this design from the [bpmailsend](#bpmailsend) section applies here as well.
+
+## Regression tests
+This section describes the design of the regression tests in the `test/` directory in the source tree. These tests are ran on a loopback machine and should not be confused for the integration tests that are ran on a testbed.
+
+Tests are written in Python and use the [pytest](https://docs.pytest.org/en/stable/) framework. A pytest test function should be written for every possible execution path.
+
+Tests are divided between tests that need ION to be running (under the `TestWithIon` class) and those that do not need ION. The `TestWithIon` tests use a pytest fixture which starts ION before running any test and stops ION with `killm` after all the `TestsWithIon` tests are finished. ION has significant overhead to start and tear down, so tests should be written to start and stop ION only once in a test session.
+
+A fixed DNS resolver written with [dnslib](https://github.com/paulc/dnslib) which only has IPN (RRTYPE 264) records is also started alongside ION in `TestWithIon`.

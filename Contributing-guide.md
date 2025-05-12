@@ -74,7 +74,7 @@ If your updated branch changes the history in the remote, use the `--force-with-
   * This does not apply to the prefix.
 * Do not end the subject line with punctuation
 * Separate the subject and body with a blank line.
-* Limit messages to 72 characters.
+* Wrap the body of the message at 72 columns unless it breaks a reference like a URL.
 * Use the present tense, imperative mood:\
   ✓ `bpmailrecv.1: Fix typo in description`\
   ✗ `bpmailrecv.1: Fixed typo in description`\

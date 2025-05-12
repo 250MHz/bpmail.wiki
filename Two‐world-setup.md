@@ -371,7 +371,10 @@ We ran 3 different latency tests on the connections between the Earth node (EN) 
 
 
 EN <--> EGw:
+![en_eq_latency_plot](https://github.com/user-attachments/assets/2517b357-9aaa-4657-aa5c-956e8ae6a98e)
 
 EGw <--> MGw:
+![Eg_Mg_latency_plot](https://github.com/user-attachments/assets/d01da18f-62cf-4fad-949e-a564e502788e)
 
 MGw <-->MN:
+![mg_mn_latency_plot](https://github.com/user-attachments/assets/38db4529-d9d8-4cea-986d-3021663e160c)

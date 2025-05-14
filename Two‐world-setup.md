@@ -4,8 +4,12 @@
   * [BIND9](#bind9)
     * [BIND9 Installation](#bind9-installation)
     * [BIND9 Zone Files Setup](#bind9-zone-files-setup)
+  * [Aerc](#aerc)
+    * [Aerc Installation](#aerc-installation)
 * [DNS Records](#dns-records)
 * [Test Results](#test-results)
+ * [Email Client Performance](#email-client-performance)
+
 
 
 ## Hardware Setup
@@ -364,6 +368,51 @@ If the `dig` command runs without errors, you should get something similar to th
 ```
 [INSERT DIG COMMAND OUTPUT]
 ```
+
+### Aerc
+Aerc is a lightweight, terminal-based email client that we ended up using as an alternative to Thunderbird for sending and receiving emails via Exim over Delay Tolerant Network (DTN). Unlike Thunderbird which is a GUI-based client, Aerc runs entirely in the command line and consumes very few system resources, mkaing it ideal for our Raspberry Pi testbed.
+
+Key Features:
+  * Integrates with `vim`/`nano` as the email editor
+  * Support for MIME and attachments
+  * Supports multiple email accounts and tabbed inboxes
+  * Connects to local or remote SMTP/IMAP servers (such as Exim)
+
+#### Aerc Installation
+>[!IMPORTANT]
+> Aerc should only be installed on the non-gateway nodes! It is only used as a mail client to be able to view incoming emails or send emails from the non-gateway node to the gateway node.
+
+The installation for Aerc is very straight forward but for the configuration, it all depends on how it is going to be used.
+
+First and foremost, install Aerc with this command:
+```
+$ sudo apt install aerc
+```
+You may want to verify the installation and can be done by entering this command and you get an output similar to this in return:
+```
+$ aerc -v
+aerc 0.17.0 +notmuch-5.6.0 (go1.22.2 amd64 linux 2024-10-24)
+```
+That should be all to it! To be able to run aerc you would have to type this:
+```
+$ aerc
+```
+Like previously mentioned, some of the configuration settings may depend on how the project is being set up. Some of the configuration that will be asked are shown like shown below. Once setup correctly, the actual mail client will boot up showing the mailbox and other features included:
+```
+Configure email source
+
+Protocol
+    [IMAP]    [JMAP]    [Maildir]    [Maildir++]    [notmuch]
+
+Username
+>
+Password
+]
+Server address (or path to email store)
+>
+Transport security
+    [SSL/TLS]    [SSL/TLS+OAUTHBEARER]    [SSL/TLS+XOAUTH2]    [STARTTLS]    [Insecure]
+```
 ## DNS Records
 
 ## Test Results
@@ -378,3 +427,9 @@ EGw <--> MGw:
 
 MGw <-->MN:
 ![mg_mn_latency_plot](https://github.com/user-attachments/assets/38db4529-d9d8-4cea-986d-3021663e160c)
+
+### Email Client Performance
+During testing, Thunderbird frequently caused the Raspberry Pi devices to crash or become unresponsive due to high resource usage. This made it difficult to consistently have a reliable environment. As a result, we decided to switch to AERC, since it was more stable and lightweight for our email operations.
+
+>[!NOTE]
+> This does not mean Thunderbird cannot be used. Thunderbird would still be able to be used with minor configurations to it but be aware that it may cause the Raspberry Pi to crash or dramatically slow it down.

@@ -1,3 +1,5 @@
+This page describes the testbed at CSULA used for bpmail's integration testing. The contents here are aimed at students working on the testbed, but other readers may find information that would be useful in setting up a network to test software for the Solar System Internet.
+
 ## Contents
 * [Hardware Setup](#hardware-setup)
 * [Software](#software)

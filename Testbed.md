@@ -6,6 +6,10 @@ This page describes the testbed at CSULA used for bpmail's integration testing. 
 * [Software](#software)
   * [Operating system](#operating-system)
   * [BIND9](#bind9)
+  * [docker-mailserver](#docker-mailserver)
+  * [Exim](#exim)
+  * [ION](#ion)
+  * [bpmail](#bpmail)
 * [Test results](#test-results)
 * [Miscellaneous topics](#miscellaneous-topics)
   * [Internet connection](#internet-connection)
@@ -109,6 +113,23 @@ The following table describes the records hosted on the Mars non-gateway (rpi506
 #### Running BIND9
 We currently just run BIND9 with `sudo /usr/local/sbin/named -c /usr/local/etc/named.conf`. When accessing the non-gateway from a different terminal, you can stop the server with kill(1). Use ps(1) to find the process' PID.
 
+### docker-mailserver
+The non-gateways are supposed to simulate existing SMTP environments in the Internet. [`docker-mailserver` (DMS)](https://docker-mailserver.github.io/docker-mailserver/latest/) is set up on the non-gateways which should let us easily simulate most email use cases.
+
+On rpi503, the FQDN is `mail.example.com.`. On rpi506, the FQDN is `mail.example.mars.`. We use [self-signed TLS certificates](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/ssl/#self-signed-certificates) and used DMS's documentation's suggestion for [generating self-signed certificates](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/ssl/#self-signed-certificates). In addition to providing the certs to DMS, the host OS also needs to recognize the certs — the certs were copied into the non-gateway's `/usr/share/ca-certificates` to enable IMAPS (since the MUA we use is located on the non-gateways), and the certs were also added to the gateways to enable SMTP for relay to use STARTTLS.
+
+### Exim
+The [[Exim configuration|Configuration#exim]] describes the same configuration used for Exim on the gateways.
+
+> [!NOTE]
+> The testbed should use the same Exim configuration as the one described on the configuration page so that we can test that the information on the configuration page works correctly.
+
+### ION
+rpi504 uses node number 4 and rpi505 uses node number 5. The nodes should use LTP over UDP as their convergence layers. [[DTPC|Configuration#dtpc]] should also be enabled.
+
+### bpmail
+Follow the instructions from the [[Getting started|Getting-started]] page to build the software. bpmail needs to be rebuilt frequently once the test suite is developed since tests should be ran for PRs.
+
 ## Test results
 We ran 3 different latency tests on the connections between the Earth node (EN) and the Earth Gateway node (EGw), the EGw and the Mars Gateway node (MGw), and finally the MGw and the Mars node (MN). The results are as follows:
 
@@ -136,6 +157,9 @@ We also installed [aerc](https://aerc-mail.org/) as a mail client on rpi503 and 
 
 ## Future plans
 * Rebuild BIND9 with libidn2.
+* Fix the ION configuration on the gateways.
+  * DTPC did not work with the existing complex configuration. Since we were short on time, we set up a simple configuration using TCP as the CLA. This simple configuration can be deleted once the more complex one is fixed.
+* Enable BPSec between the gateways.
 * Add another Pi to serve as an Earth ground station. Earth gateway and Earth ground station use TCP as their convergence layer protocol. Earth ground station and Mars gateway use LTP as their CL protocol.
 * Set up an automated testing system. The ideal goal is to have a test suite that will run every test before a PR is accepted into bpmail's `main` branch.
 * Set up delay and loss mechanisms to simulate deep space links. This should be easy to configure such that the test suite can perform the same tests at different conditions.

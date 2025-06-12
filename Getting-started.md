@@ -100,11 +100,7 @@ Configuration:
 > [...]
 > ```
 
-After running `configure`, build with `gmake` and install as a substitute user:
-```
-$ gmake
-$ sudo gmake install
-```
+After running `configure`, use `gmake` to build and use `gmake install` with elevated privileges to install.
 
 > [!IMPORTANT]
 > Meson uses `pkg-config` to handle the `gmime-3.0` dependency. To see what paths `pkg-config` searches for `.pc` files, use `pkg-config --variable pc_path pkg-config`. `gmake install` may install the `gmime-3.0.pc` file in a directory that's not in `pc_path`. In this case, either
@@ -136,12 +132,12 @@ $ meson setup build
 $ meson compile -C build
 ```
 
-Install with `meson install` as a substitute user:
+Install with elevated privileges with `meson install`:
 ```
-$ sudo meson install -C build
+# meson install -C build
 ```
 
-Uninstall with `ninja uninstall` as a substitute user:
+Uninstall with elevated privileges with `ninja uninstall`:
 ```
-$ sudo ninja uninstall -C build
+# ninja uninstall -C build
 ```

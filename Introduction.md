@@ -50,7 +50,7 @@ On her computer, Alice opens her local mail client (MUA) and composes a message 
 
 After the `example.com` MSA accepts Alice's message, it queues her message to be handled by a MTA. During the relaying stage of email, a message hops from MTA to MTA until it arrives at its destination. In Alice's case, the final destination is Bob's MDA at the `example.org` mail server.
 
-Relaying uses the Simple Mail Transport Protocol (SMTP) specified in [RFC 5321](https://www.rfc-editor.org/info/rfc5321). This is an application layer protocol that runs on top of TCP port 25. It's based on sessions whether the client sends commands and the server responds. Throughout a SMTP transaction during relaying, a MTA sends certain commands to send the message to the next MTA.
+Relaying uses the Simple Mail Transport Protocol (SMTP) specified in [RFC 5321](https://www.rfc-editor.org/info/rfc5321). This is an application layer protocol that runs on top of TCP port 25. It's based on sessions where the client sends commands and the server responds. Throughout a SMTP transaction during relaying, a MTA sends certain commands to send the message to the next MTA.
 
 MTAs use DNS mail exchange (MX) records to know which MTA is the "next" MTA. Since Alice's message is addressed to `bob@example.org`, the `example.com` MTA will find the MX record for `example.org`. The value of MX records are names that map to A/AAAA records which have IPv4/IPv6 addresses as their values.
 
